@@ -12,6 +12,7 @@ import { CascadingChoiceField } from "./fields/CascadingChoiceField";
 import { FileCloudinaryField } from "./fields/FileCloudinaryField";
 import { GroupMembersField } from "./fields/GroupMembersField";
 import { formatGeoLabel } from "@/data/benin";
+import { cloudinaryThumb } from "@/lib/cloudinary";
 
 type Props = {
   question: Question;
@@ -129,6 +130,24 @@ export function InputRenderer({ question, value, onChange, onSubmit }: Props) {
         />
       );
   }
+}
+
+/** Rendu de la réponse dans la bulle du chat : image pour les uploads, texte sinon. */
+export function AnswerContent({ question, value }: { question: Question; value: string }) {
+  if (question.type === "file_cloudinary" && value) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={cloudinaryThumb(value, 480)}
+        alt="Photo envoyée"
+        loading="lazy"
+        decoding="async"
+        className="block w-full max-w-[220px] h-auto -my-1 -mx-1"
+        style={{ borderRadius: `calc(var(--radius) * 0.6)` }}
+      />
+    );
+  }
+  return <>{formatAnswerForDisplay(question, value)}</>;
 }
 
 export function formatAnswerForDisplay(question: Question, value: string): string {

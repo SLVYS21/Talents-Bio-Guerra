@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getSession } from "@/lib/responses";
 import { getQuestions } from "@/lib/questions";
+import { cloudinaryThumb } from "@/lib/cloudinary";
+import { ImageLightbox } from "@/components/admin/ImageLightbox";
 
 export const dynamic = "force-dynamic";
 
@@ -109,7 +111,28 @@ export default async function SessionDetail({ params }: { params: Promise<{ id: 
                 className="md:col-span-2 text-[14px] md:text-[15px] font-medium break-words"
                 style={{ color: val ? "var(--text)" : "var(--muted)" }}
               >
-                {display || "·"}
+                {q.type === "file_cloudinary" && val ? (
+                  <ImageLightbox
+                    src={val}
+                    alt={`Photo · ${q.label}`}
+                    className="inline-flex flex-col items-start gap-1.5 group text-left"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={cloudinaryThumb(val, 320)}
+                      alt={`Photo · ${q.label}`}
+                      loading="lazy"
+                      decoding="async"
+                      className="block w-full max-w-[320px] h-auto transition-opacity group-hover:opacity-90"
+                      style={{ borderRadius: `calc(var(--radius) * 0.6)`, background: "var(--border)" }}
+                    />
+                    <span className="text-[12px] font-normal" style={{ color: "var(--accent)" }}>
+                      Agrandir
+                    </span>
+                  </ImageLightbox>
+                ) : (
+                  display || "·"
+                )}
               </div>
             </div>
           );

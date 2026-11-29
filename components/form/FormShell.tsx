@@ -7,7 +7,7 @@ import { ChatBubble } from "./ChatBubble";
 import { TypingIndicator } from "./TypingIndicator";
 import { Welcome } from "./Welcome";
 import { Done } from "./Done";
-import { InputRenderer, formatAnswerForDisplay } from "./InputRenderer";
+import { InputRenderer, AnswerContent } from "./InputRenderer";
 import type { Condition, Question } from "@/config/form";
 import { getOrCreateSessionId, collectContext, clearSessionId } from "@/lib/session";
 import { trackSubmitApplication } from "@/lib/pixel";
@@ -335,7 +335,7 @@ export function FormShell({ theme, questions }: Props) {
                     </ChatBubble>
                     {answer ? (
                       <ChatBubble kind="answer">
-                        {formatAnswerForDisplay(question, answer)}
+                        <AnswerContent question={question} value={answer} />
                       </ChatBubble>
                     ) : null}
                   </div>
@@ -358,7 +358,7 @@ export function FormShell({ theme, questions }: Props) {
                       </ChatBubble>
                       {currentValue ? (
                         <ChatBubble kind="answer" animateIn>
-                          {formatAnswerForDisplay(currentQ, currentValue)}
+                          <AnswerContent question={currentQ} value={currentValue} />
                         </ChatBubble>
                       ) : null}
                       <TypingIndicator

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Question } from "@/data/questions.default";
+import { cloudinaryThumb } from "@/lib/cloudinary";
+import { ImageLightbox } from "./ImageLightbox";
 
 type Session = Record<string, string>;
 
@@ -25,6 +27,7 @@ function fmtDate(iso: string): string {
 
 function displayAnswer(q: Question, raw: string | undefined): string {
   if (!raw) return "";
+  if (q.type === "file_cloudinary") return "Photo";
   const choice = q.choices?.find((c) => c.value === raw);
   return choice?.label ?? raw;
 }
@@ -202,7 +205,25 @@ export function SessionsTable({
                           }}
                           title={val || undefined}
                         >
-                          {copyable ? (
+                          {qq.type === "file_cloudinary" && s[qq.id] ? (
+                            <ImageLightbox
+                              src={s[qq.id]}
+                              alt={`Photo · ${qq.label}`}
+                              className="inline-block hover:opacity-80 transition-opacity"
+                            >
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={cloudinaryThumb(s[qq.id], 48, 48)}
+                                alt={`Photo · ${qq.label}`}
+                                loading="lazy"
+                                decoding="async"
+                                width={48}
+                                height={48}
+                                className="w-12 h-12 object-cover"
+                                style={{ borderRadius: `calc(var(--radius) * 0.5)`, background: "var(--border)" }}
+                              />
+                            </ImageLightbox>
+                          ) : copyable ? (
                             <ValueWithCopy value={s[qq.id]} display={val} />
                           ) : (
                             <div className={isFirst ? "" : "line-clamp-2 break-words"}>

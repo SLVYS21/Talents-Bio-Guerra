@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { cloudinaryThumb } from "@/lib/cloudinary";
 
 type Props = {
   value: string; // URL Cloudinary (secure_url)
@@ -125,17 +126,18 @@ export function FileCloudinaryField({ value, onChange, onSubmit }: Props) {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={value}
-            alt="Aperçu"
-            className="w-16 h-16 object-cover shrink-0"
+            src={cloudinaryThumb(value, 192, 192)}
+            alt="Aperçu de ta photo"
+            decoding="async"
+            className="w-24 h-24 object-cover shrink-0"
             style={{ borderRadius: `calc(var(--radius) * 0.5)` }}
           />
           <div className="flex-1 min-w-0">
             <div className="text-[13px] font-medium" style={{ color: "var(--text)" }}>
               Photo ajoutée
             </div>
-            <div className="text-[11px] truncate" style={{ color: "var(--muted)" }}>
-              {value.replace(/^https?:\/\//, "")}
+            <div className="text-[12px]" style={{ color: "var(--muted)" }}>
+              Elle te plaît ? Continue, sinon change-la.
             </div>
           </div>
           <button
